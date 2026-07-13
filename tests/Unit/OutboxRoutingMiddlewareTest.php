@@ -72,7 +72,7 @@ final class OutboxRoutingMiddlewareTest extends TestCase
     #[Test]
     public function itPassesThroughWhenConsumedFromTheRealTransport(): void
     {
-        $envelope = (new Envelope(new OutboxedMessage()))->with(new ReceivedStamp('async_priority'));
+        $envelope = new Envelope(new OutboxedMessage())->with(new ReceivedStamp('async_priority'));
         $expected = new Envelope(new OutboxedMessage());
 
         $next = $this->createMock(MiddlewareInterface::class);
@@ -93,7 +93,7 @@ final class OutboxRoutingMiddlewareTest extends TestCase
     public function itRelaysFromOutboxToTheRealTransportAndStopsPropagation(): void
     {
         $message = new OutboxedMessage();
-        $envelope = (new Envelope($message))->with(new ReceivedStamp('outbox'));
+        $envelope = new Envelope($message)->with(new ReceivedStamp('outbox'));
 
         $sender = $this->createMock(SenderInterface::class);
         $sender->expects($this->once())
@@ -118,7 +118,7 @@ final class OutboxRoutingMiddlewareTest extends TestCase
     #[Test]
     public function itLetsSenderFailuresPropagateSoTheWorkerCanRetry(): void
     {
-        $envelope = (new Envelope(new OutboxedMessage()))->with(new ReceivedStamp('outbox'));
+        $envelope = new Envelope(new OutboxedMessage())->with(new ReceivedStamp('outbox'));
 
         $sender = $this->createStub(SenderInterface::class);
         $sender->method('send')->willThrowException(new \RuntimeException('transport unreachable'));

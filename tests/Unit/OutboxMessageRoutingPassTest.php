@@ -31,7 +31,7 @@ final class OutboxMessageRoutingPassTest extends TestCase
 
         $container->setDefinition(OutboxPatternMiddleware::class, new Definition(OutboxPatternMiddleware::class));
 
-        (new OutboxMessageRoutingCompilerPass())->process($container);
+        new OutboxMessageRoutingCompilerPass()->process($container);
 
         $middlewareDefinition = $container->getDefinition(OutboxPatternMiddleware::class);
 
@@ -50,6 +50,6 @@ final class OutboxMessageRoutingPassTest extends TestCase
     {
         $this->expectException(ServiceNotFoundException::class);
 
-        (new OutboxMessageRoutingCompilerPass())->process(new ContainerBuilder());
+        new OutboxMessageRoutingCompilerPass()->process(new ContainerBuilder());
     }
 }
