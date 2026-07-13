@@ -1,0 +1,53 @@
+{
+    "name": "velpl/symfony-messenger-outbox-bundle",
+    "description": "Outbox pattern using Symfony Messenger",
+    "type": "symfony-bundle",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Velpl\\SymfonyMessengerOutboxBundle\\": "src/",
+            "Velpl\\SymfonyMessengerOutboxBundle\\Tests\\": "tests/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Piotr Skowron",
+            "email": "poczta@piotrskowron.pl"
+        }
+    ],
+    "require": {
+        "php": "^8.4 | ^8.5",
+        "symfony/messenger": "^7.4 | ^8.1",
+        "symfony/framework-bundle": "^7.4 | ^8.1"
+    },
+    "extra": {
+        "symfony": {
+            "require": "^7.4 || ^8.1",
+            "allow-contrib": true
+        },
+        "allow-contrib": true
+    },
+    "config": {
+        "allow-plugins": {
+            "symfony/flex": true
+        }
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.2",
+        "phpstan/phpstan-symfony": "^2.0",
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "symfony/flex": "^2.11",
+        "phpunit/phpunit": "^13.2",
+        "symfony/browser-kit": "^7.4 || ^8.1",
+        "symfony/css-selector": "^7.4 || ^8.1",
+        "symfony/http-kernel": "^7.4 || ^8.1",
+        "symfony/dependency-injection": "^7.4 || ^8.1",
+        "symfony/dotenv": "^7.4 || ^8.1"
+    },
+    "scripts": {
+        "auto-scripts": {
+            "cache:clear": "symfony-cmd",
+            "assets:install %PUBLIC_DIR%": "symfony-cmd"
+        }
+    }
+}
