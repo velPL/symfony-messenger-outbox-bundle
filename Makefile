@@ -14,7 +14,7 @@ phpstan:
 	@$(PHPSTAN) analyse
 
 phpcs-report:
-	@$(PHPCSFIXER) check || true
+	@$(PHPCSFIXER) check
 
 phpcs-fix:
 	@$(PHPCSFIXER) fix
